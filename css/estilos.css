@@ -1,0 +1,501 @@
+
+/* ==================================================
+   PROYECTO: ABASTO INTEGRAL
+   ARCHIVO: estilos.css
+   IDENTIDAD VISUAL: DORADO, NEGRO Y BLANCO
+================================================== */
+
+
+/* ==================================================
+   1. VARIABLES DE COLOR
+================================================== */
+
+:root {
+    --dorado: #B08010;
+    --dorado-oscuro: #896509;
+    --negro: #000000;
+    --gris-oscuro: #333333;
+    --gris: #777777;
+    --gris-claro: #E8E6E0;
+    --marfil: #F7F6F2;
+    --blanco: #FFFFFF;
+}
+
+
+/* ==================================================
+   2. CONFIGURACIÓN GENERAL
+================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--gris-oscuro);
+    background-color: var(--blanco);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* ==================================================
+   3. CONTENEDOR GENERAL
+================================================== */
+
+.contenedor {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* ==================================================
+   4. ENCABEZADO Y LOGOTIPO
+================================================== */
+
+.encabezado {
+    background-color: var(--blanco);
+    border-bottom: 3px solid var(--dorado);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    position: relative;
+    z-index: 10;
+}
+
+.contenedor-header {
+    width: 92%;
+    max-width: 1300px;
+    min-height: 115px;
+    margin: 0 auto;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+/* Espacio reservado para el logotipo */
+
+.logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+/* Imagen del logotipo */
+
+.logo img {
+    display: block;
+    width: 225px;
+    height: 115px;
+    object-fit: contain;
+}
+
+
+/* ==================================================
+   5. MENÚ DE NAVEGACIÓN
+================================================== */
+
+.menu {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.menu a {
+    color: var(--negro);
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+/* Cambio de color al pasar el cursor */
+
+.menu a:hover {
+    color: var(--dorado);
+}
+
+/* Línea decorativa debajo de los enlaces */
+
+.menu a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background-color: var(--dorado);
+    bottom: -6px;
+    left: 0;
+    transition: width 0.3s ease;
+}
+
+.menu a:hover::after {
+    width: 100%;
+}
+
+
+/* ==================================================
+   6. PORTADA PRINCIPAL
+================================================== */
+
+.portada {
+    min-height: 490px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    padding: 80px 20px;
+
+    background-color: var(--marfil);
+    border-bottom: 1px solid var(--gris-claro);
+}
+
+.contenido-portada {
+    max-width: 850px;
+}
+
+.contenido-portada h1 {
+    color: var(--negro);
+    font-size: clamp(34px, 5vw, 54px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.contenido-portada h2 {
+    color: var(--dorado-oscuro);
+    font-size: clamp(19px, 3vw, 25px);
+    font-weight: 500;
+    margin-bottom: 22px;
+}
+
+.contenido-portada p {
+    color: var(--gris-oscuro);
+    font-size: 17px;
+    max-width: 700px;
+    margin: 0 auto 30px;
+}
+
+
+/* ==================================================
+   7. BOTONES PERSONALIZADOS
+================================================== */
+
+.btn-success {
+    background-color: var(--dorado) !important;
+    border-color: var(--dorado) !important;
+    color: var(--negro) !important;
+
+    font-weight: 700;
+    border-radius: 4px;
+    padding: 12px 25px;
+
+    transition: all 0.3s ease;
+}
+
+/* Efecto del botón al pasar el cursor */
+
+.btn-success:hover {
+    background-color: var(--negro) !important;
+    border-color: var(--negro) !important;
+    color: var(--blanco) !important;
+
+    transform: translateY(-2px);
+}
+
+
+/* ==================================================
+   8. PRESENTACIÓN DE LA EMPRESA
+================================================== */
+
+.presentacion {
+    padding: 75px 0;
+    background-color: var(--blanco);
+}
+
+.presentacion h2,
+.categorias h2 {
+    color: var(--negro);
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+/* Línea dorada decorativa debajo de los títulos */
+
+.presentacion h2::after,
+.categorias h2::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 3px;
+    background-color: var(--dorado);
+    margin: 15px auto 0;
+}
+
+.presentacion p {
+    max-width: 950px;
+    margin: 0 auto 25px;
+    text-align: center;
+    color: var(--gris);
+    font-size: 16px;
+}
+
+
+/* ==================================================
+   9. COMPONENTE DE ALERTA DE BOOTSTRAP
+================================================== */
+
+.alert-success {
+    max-width: 900px;
+    margin: 30px auto 0;
+
+    background-color: var(--marfil) !important;
+    border: 1px solid var(--dorado) !important;
+    border-left: 5px solid var(--dorado) !important;
+
+    color: var(--gris-oscuro) !important;
+}
+
+
+/* ==================================================
+   10. CATEGORÍAS DE PRODUCTOS
+================================================== */
+
+.categorias {
+    padding: 75px 0;
+    text-align: center;
+    background-color: var(--marfil);
+}
+
+/* Distribución de las tarjetas */
+
+.contenedor-categorias {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin: 40px 0;
+}
+
+/* Diseño individual de cada tarjeta */
+
+.categoria {
+    background-color: var(--blanco);
+    padding: 35px 25px;
+
+    border: 1px solid var(--gris-claro);
+    border-top: 4px solid var(--dorado);
+    border-radius: 5px;
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efecto al pasar el cursor por las tarjetas */
+
+.categoria:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.categoria h3 {
+    color: var(--negro);
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.categoria p {
+    color: var(--gris);
+    font-size: 15px;
+    margin-bottom: 0;
+}
+
+
+/* ==================================================
+   11. PIE DE PÁGINA
+================================================== */
+
+.pie-pagina {
+    background-color: var(--negro);
+    color: var(--blanco);
+    text-align: center;
+
+    padding: 45px 20px 25px;
+    border-top: 4px solid var(--dorado);
+}
+
+.pie-pagina h2 {
+    color: var(--dorado);
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.pie-pagina p {
+    color: var(--blanco);
+    margin-bottom: 10px;
+}
+
+.pie-pagina a {
+    color: var(--dorado);
+    transition: color 0.3s ease;
+}
+
+.pie-pagina a:hover {
+    color: var(--blanco);
+}
+
+/* Texto de derechos reservados */
+
+.pie-pagina .derechos {
+    color: #BBBBBB;
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+
+/* ==================================================
+   12. DISEÑO RESPONSIVO PARA TABLETAS
+================================================== */
+
+@media (max-width: 900px) {
+
+    .contenedor-header {
+        flex-direction: column;
+        padding: 15px 0 20px;
+        gap: 15px;
+    }
+
+    .logo img {
+        width: 190px;
+    }
+
+    .menu {
+        justify-content: center;
+        gap: 15px 22px;
+    }
+
+    .contenedor-categorias {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* ==================================================
+   13. DISEÑO RESPONSIVO PARA CELULARES
+================================================== */
+
+@media (max-width: 600px) {
+
+    .logo img {
+        width: 170px;
+    }
+
+    .menu {
+        gap: 12px 18px;
+    }
+
+    .menu a {
+        font-size: 13px;
+    }
+
+    .portada {
+        min-height: 400px;
+        padding: 60px 18px;
+    }
+
+    .contenido-portada p {
+        font-size: 15px;
+    }
+
+    .presentacion,
+    .categorias {
+        padding: 55px 0;
+    }
+
+    .presentacion h2,
+    .categorias h2 {
+        font-size: 26px;
+    }
+
+    .contenedor-categorias {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* =========================================
+   BOTÓN FLOTANTE DE WHATSAPP
+========================================= */
+
+.whatsapp-flotante {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 13px 20px;
+    background-color: #25D366;
+    color: #FFFFFF;
+
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 15px;
+
+    border-radius: 50px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+
+    transition: all 0.3s ease;
+}
+
+/* Icono del botón */
+
+.whatsapp-icono {
+    font-size: 25px;
+    line-height: 1;
+}
+
+/* Efecto al pasar el cursor */
+
+.whatsapp-flotante:hover {
+    background-color: #128C7E;
+    color: #FFFFFF;
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.30);
+}
+
+/* Adaptación a teléfonos */
+
+@media (max-width: 600px) {
+
+    .whatsapp-flotante {
+        bottom: 15px;
+        right: 15px;
+        padding: 11px 15px;
+        font-size: 13px;
+    }
+
+    .whatsapp-icono {
+        font-size: 20px;
+    }
+
+}
